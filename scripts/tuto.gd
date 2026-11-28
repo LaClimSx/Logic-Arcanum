@@ -23,7 +23,8 @@ func _process(_delta: float) -> void:
 
 #How to give up
 func _on_start_button_pressed() -> void:
-	Global.sending = not $Start/HBoxContainer/MarginContainer/VBoxContainer/CenterContainer/CheckButton.button_pressed
+	#Global.sending = not $Start/HBoxContainer/MarginContainer/VBoxContainer/CenterContainer/CheckButton.button_pressed
+	Global.sending = false
 	if Global.sending:
 		Analytics.send_infos()
 	$Start.queue_free()
