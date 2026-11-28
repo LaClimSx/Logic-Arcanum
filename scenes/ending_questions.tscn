@@ -61,18 +61,19 @@ horizontal_alignment = 1
 [node name="Familiarity" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=635710108 instance=ExtResource("3_rwa88")]
 unique_name_in_owner = true
 layout_mode = 2
+labels = Array[String](["Not at all familiar", "Slightly familiar", "Moderately familiar", "Very familiar", "Extremely familiar"])
 
 [node name="Improvement" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=25857452 instance=ExtResource("3_rwa88")]
 unique_name_in_owner = true
 layout_mode = 2
 item_name = "Do you believe that you improved since the beginning?"
-labels = Array[String](["I did not improve at all", "Slightly improved", "Somewhat improved", "Moderately improved", "Extremely improved"])
+labels = Array[String](["I did not improve at all", "Slightly improved", "Moderately improved", "Very much improved", "Extremely improved"])
 
 [node name="GameRating" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=596813589 instance=ExtResource("3_rwa88")]
 unique_name_in_owner = true
 layout_mode = 2
 item_name = "Did you enjoy the game?"
-labels = Array[String](["Not at all", "Slightly", "Somewhat", "Moderately ", "Extremely"])
+labels = Array[String](["Not at all", "Slightly enjoyed", "Moderately enjoyed", "Very much enjoyed", "Extremely enjoyed"])
 
 [node name="XP" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1506411340]
 unique_name_in_owner = true
