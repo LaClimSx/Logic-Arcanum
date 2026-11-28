@@ -13,12 +13,17 @@ class_name Level
 
 const TWO_BUTTON_PANEL : PackedScene = preload("res://scenes/two_button_panel.tscn")
 const MERLIN_POPUP : PackedScene = preload("res://scenes/merlin_popup.tscn")
+const LEVEL_QUESTIONS : PackedScene = preload("res://scenes/level_questions.tscn")
 
 
 var time_passed: float = 0.0
 var stopped: bool = false
 
 var nb_tries: int = 0
+var hints_used: int = 0
+
+var hint_times: Array[float] = []
+var try_times: Array[float] = []
 
 func _ready() -> void:
 	$DebugLabel.text = "Debug label: VERSION = " + str(Global.VERSION) + "\n" + name
@@ -54,6 +59,7 @@ func _on_validate_button_pressed() -> void:
 
 func validate() -> void:
 	nb_tries += 1
+	try_times.append(time_passed)
 	%TriesCounter.text = "Tries: " + str(nb_tries + 1)
 	%RightSide.hide()
 	%ValidateButton.disabled = true
@@ -99,14 +105,21 @@ func resume() -> void:
 
 
 func end_level(solved: bool = true) -> void:
+	if Global.sending:
+		Analytics.send_level(Global.current_level, time_passed, "completed" if solved else "gave_up", nb_tries, hints_used, hint_times, try_times)
 	if solved:
 		var end_popup : MerlinPopup = new_popup("Congrats, you found all the shapeshifters, ready for the next level?", 460, false)
 		end_popup.set_button_text("Next Level")
-		end_popup.pressed.connect(Global.next_level)
+		end_popup.pressed.connect(show_questions.bind(solved))
 	else:
 		print("given up huh ?")
-		Global.next_level()
+		show_questions(solved)
 
+
+func show_questions(solved: bool) -> void:
+	var quest_screen: LvlQuestions = LEVEL_QUESTIONS.instantiate()
+	quest_screen.set_up(Global.current_level, not solved, hints_used)
+	add_child(quest_screen)
 
 #HINTS
 
@@ -115,6 +128,8 @@ func _on_hint_button_pressed() -> void:
 	%HintButtonContainer.visible = true
 
 func asked_for_hint(hint: int) -> void:
+	hints_used = hint
+	hint_times.append(time_passed)
 	match Global.VERSION:
 		Global.Version.NO_HELP:
 			print("Impossible")

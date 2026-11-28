@@ -18,6 +18,7 @@ run/max_fps=240
 [autoload]
 
 Global="*uid://b7du5yi2h4u24"
+Analytics="*uid://d1xd71kpk1t06"
 
 [debug]
 

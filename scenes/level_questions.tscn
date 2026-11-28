@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://dswlx0k1a324t" path="res://assets/theme.tres" id="1_000jw"]
 [ext_resource type="Texture2D" uid="uid://c2ruxucr3240e" path="res://assets/art/background.png" id="1_uofqr"]
+[ext_resource type="Script" uid="uid://xg5m364cryn" path="res://scripts/level_questions.gd" id="2_gt1wh"]
 [ext_resource type="Texture2D" uid="uid://c5g8bssx0e4rw" path="res://assets/art/rating/submitButtonNormal.png" id="3_0yla2"]
-[ext_resource type="PackedScene" uid="uid://um0ha17ihknv" path="res://scenes/star_rating.tscn" id="3_myn7e"]
 [ext_resource type="Texture2D" uid="uid://6urk246mlahb" path="res://assets/art/rating/submitButtonPressed.png" id="4_000jw"]
 [ext_resource type="PackedScene" uid="uid://hit1j7y6ecqv" path="res://scenes/itemized_rating.tscn" id="4_myn7e"]
 [ext_resource type="Texture2D" uid="uid://bryg7rn7nug32" path="res://assets/art/rating/submitButtonHover.png" id="5_myn7e"]
@@ -31,6 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_000jw")
+script = ExtResource("2_gt1wh")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=188474449]
 layout_mode = 1
@@ -55,44 +56,29 @@ text = "What did you think of this level ?"
 horizontal_alignment = 1
 
 [node name="Difficulty" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=635710108 instance=ExtResource("4_myn7e")]
+unique_name_in_owner = true
 layout_mode = 2
 item_name = "Level of Difficulty"
 labels = Array[String](["Very difficult", "Difficult", "Neutral", "Easy", "Very easy"])
 
 [node name="Frustration" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=246156733 instance=ExtResource("4_myn7e")]
+unique_name_in_owner = true
 layout_mode = 2
 item_name = "Level of Frustration"
 labels = Array[String](["Not frustrating at all", "Slightly frustrating", "Somewhat frustrating", "Moderately frustrating", "Extremely frustrating"])
 
 [node name="Boring" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=2119886125 instance=ExtResource("4_myn7e")]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Hints" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=2073058690 instance=ExtResource("4_myn7e")]
+unique_name_in_owner = true
 layout_mode = 2
 item_name = "Find the right question about boringness"
 labels = Array[String](["Useless", "Slightly useful", "Somewhat useful", "Moderately useful", "Extremely useful"])
 
-[node name="DifficultyStars" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=933000596 instance=ExtResource("3_myn7e")]
-visible = false
-layout_mode = 2
-item_text = "Difficulty of the level"
-
-[node name="FrustrationStars" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=389644370 instance=ExtResource("3_myn7e")]
-visible = false
-layout_mode = 2
-item_text = "Frustration you felt"
-
-[node name="BoringStars" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1624475018 instance=ExtResource("3_myn7e")]
-visible = false
-layout_mode = 2
-item_text = "Boringness felt"
-
-[node name="HintsStars" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1269302565 instance=ExtResource("3_myn7e")]
-visible = false
-layout_mode = 2
-item_text = "Helpfulness of hints"
-
 [node name="Giveup" type="TextEdit" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=719762513]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 150)
 layout_mode = 2
 theme_override_constants/caret_width = 1
@@ -103,9 +89,11 @@ emoji_menu_enabled = false
 wrap_mode = 1
 virtual_keyboard_enabled = false
 
-[node name="TextureButton" type="TextureButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=769007431]
+[node name="Submit" type="TextureButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=769007431]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("3_0yla2")
 texture_pressed = ExtResource("4_000jw")
 texture_hover = ExtResource("5_myn7e")
+
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Submit" to="." method="_on_submit_pressed"]
