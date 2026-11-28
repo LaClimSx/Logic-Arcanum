@@ -13,8 +13,6 @@ func set_up(lvl:int, gaveup:bool, hints:bool) -> void:
 func _ready() -> void:
 	%Hints.visible = used_hints
 	%Giveup.visible = gave_up
-	
-
 
 func _on_submit_pressed() -> void:
 	if Global.sending :

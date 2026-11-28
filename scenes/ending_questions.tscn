@@ -7,16 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://hit1j7y6ecqv" path="res://scenes/itemized_rating.tscn" id="3_rwa88"]
 [ext_resource type="Texture2D" uid="uid://6urk246mlahb" path="res://assets/art/rating/submitButtonPressed.png" id="4_rwa88"]
 [ext_resource type="Texture2D" uid="uid://bryg7rn7nug32" path="res://assets/art/rating/submitButtonHover.png" id="5_hwg41"]
+[ext_resource type="Theme" uid="uid://ckqpld7gnmyie" path="res://assets/menuTheme.tres" id="5_rwa88"]
+[ext_resource type="StyleBox" uid="uid://ckqikbk40b470" path="res://assets/purple_box_flat.tres" id="6_hwg41"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oqjfw"]
 texture = ExtResource("1_cbtt7")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trlq5"]
-content_margin_left = 10.0
-content_margin_top = 5.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-bg_color = Color(0.28627452, 0.18431373, 0.43529412, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yla2"]
 content_margin_left = 10.0
@@ -82,8 +77,12 @@ labels = Array[String](["Not at all", "Slightly", "Somewhat", "Moderately ", "Ex
 [node name="XP" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1506411340]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("5_rwa88")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_trlq5")
+theme_override_styles/normal = ExtResource("6_hwg41")
+theme_override_styles/pressed = ExtResource("6_hwg41")
+theme_override_styles/hover = ExtResource("6_hwg41")
+theme_override_styles/disabled = ExtResource("6_hwg41")
 selected = 6
 item_count = 7
 popup/item_0/text = "0-5h per week"
@@ -105,8 +104,16 @@ popup/item_6/disabled = true
 [node name="Age" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=44288440]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("5_rwa88")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_trlq5")
+theme_override_styles/normal = ExtResource("6_hwg41")
+theme_override_styles/normal_mirrored = ExtResource("6_hwg41")
+theme_override_styles/pressed = ExtResource("6_hwg41")
+theme_override_styles/pressed_mirrored = ExtResource("6_hwg41")
+theme_override_styles/hover = ExtResource("6_hwg41")
+theme_override_styles/hover_mirrored = ExtResource("6_hwg41")
+theme_override_styles/disabled = ExtResource("6_hwg41")
+theme_override_styles/focus = ExtResource("6_hwg41")
 selected = 6
 item_count = 7
 popup/item_0/text = "-18"
@@ -128,8 +135,18 @@ popup/item_6/disabled = true
 [node name="Gender" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=702156196]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("5_rwa88")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_trlq5")
+theme_override_styles/normal = ExtResource("6_hwg41")
+theme_override_styles/normal_mirrored = ExtResource("6_hwg41")
+theme_override_styles/pressed = ExtResource("6_hwg41")
+theme_override_styles/pressed_mirrored = ExtResource("6_hwg41")
+theme_override_styles/hover = ExtResource("6_hwg41")
+theme_override_styles/hover_mirrored = ExtResource("6_hwg41")
+theme_override_styles/hover_pressed = ExtResource("6_hwg41")
+theme_override_styles/hover_pressed_mirrored = ExtResource("6_hwg41")
+theme_override_styles/disabled_mirrored = ExtResource("6_hwg41")
+theme_override_styles/focus = ExtResource("6_hwg41")
 selected = 4
 item_count = 5
 popup/item_0/text = "Woman"
