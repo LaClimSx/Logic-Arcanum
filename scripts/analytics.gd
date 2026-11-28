@@ -7,7 +7,7 @@ const GENDER_CODES := ["woman", "man", "non_binary", "prefer_not"]
 
 const AGE_CODES := ["under_18", "18_24", "25_34", "35_44", "over_45", "prefer_not"]
 
-const GAMING_XP_CODES := ["0_5h", "6_10h", "11_15h", "16_20h", "21_25h", "over_25h"]
+const GAMING_XP_CODES := ["0_5h", "6_10h", "11_15h", "16_20h", "21_25h", "over_25h", "prefer_not"]
 
 var player_id := ""
 
