@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://dswlx0k1a324t"]
 
 [ext_resource type="FontFile" uid="uid://dny1rkh3vjio2" path="res://assets/Bremlin.otf" id="1_5x3i2"]
+[ext_resource type="StyleBox" uid="uid://ckqikbk40b470" path="res://assets/purple_box_flat.tres" id="1_wl1kw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wycmq"]
 content_margin_left = 4.0
@@ -74,6 +75,8 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_swn50"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wl1kw"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jf287"]
 bg_color = Color(0.25702676, 0.27062315, 0.2764161, 1)
 corner_radius_top_left = 8
@@ -95,4 +98,9 @@ CheckBox/styles/hover = SubResource("StyleBoxEmpty_gu47s")
 CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_xq6cs")
 CheckBox/styles/normal = SubResource("StyleBoxEmpty_1y1l2")
 CheckBox/styles/pressed = SubResource("StyleBoxEmpty_swn50")
+OptionButton/styles/disabled = ExtResource("1_wl1kw")
+OptionButton/styles/focus = SubResource("StyleBoxEmpty_wl1kw")
+OptionButton/styles/hover = ExtResource("1_wl1kw")
+OptionButton/styles/normal = ExtResource("1_wl1kw")
+OptionButton/styles/pressed = ExtResource("1_wl1kw")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_jf287")
