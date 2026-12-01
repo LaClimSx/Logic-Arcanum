@@ -87,3 +87,36 @@ func _send(node: String, method: int, data: Dictionary) -> void:
 			push_warning("Analytics '%s' failed (%d): %s" % [node, code, body.get_string_from_utf8()])
 		http.queue_free())
 	http.request(url, ["Content-Type: application/json"], method, JSON.stringify(data))
+
+## Gets the shared counter, adds 1, and sets Global.VERSION = counter % 4.
+## Keeps the random version from Global._ready if the network fails.
+func assign_version() -> void:
+	var url := "%s/counter.json" % DB_URL
+	for attempt in 5:
+		var res := await _request(url, ["X-Firebase-ETag: true"], HTTPClient.METHOD_GET)
+		if res.code != 200:
+			return
+		var etag := _get_header(res.headers, "etag")
+		var count: int = 0 if res.body == null else int(res.body)
+		res = await _request(url, ["Content-Type: application/json", "if-match: " + etag],
+			HTTPClient.METHOD_PUT, str(count + 1))
+		if res.code == 200:
+			Global.VERSION = count % 4 as Global.Version
+			return
+		# 412 = someone else incremented in between -> try again
+
+
+func _request(url: String, headers: PackedStringArray, method: int, body: String = "") -> Dictionary:
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.request(url, headers, method, body)
+	var r: Array = await http.request_completed  # [result, code, headers, body]
+	http.queue_free()
+	return {"code": r[1], "headers": r[2], "body": JSON.parse_string(r[3].get_string_from_utf8())}
+
+
+func _get_header(headers: PackedStringArray, header_name: String) -> String:
+	for h in headers:
+		if h.to_lower().begins_with(header_name + ":"):
+			return h.substr(h.find(":") + 1).strip_edges()
+	return ""
