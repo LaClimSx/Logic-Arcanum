@@ -13,7 +13,10 @@ var highlight_target: Control
 @onready var hint_button : TextureButton = %HintButton
 
 func _ready() -> void:
-	super()
+	%LiarLabel.text = "Find the 1 liar" if liar_quantity == 1 else "Find the " + str(liar_quantity) + " liars" 
+	%HintButtonContainer.visible = false
+	edit_hint_text("", false)
+	stopped = false
 	$Start.show()
 	$Hint1.hide()
 
@@ -23,10 +26,17 @@ func _process(_delta: float) -> void:
 
 #How to give up
 func _on_start_button_pressed() -> void:
-	#Global.sending = not $Start/HBoxContainer/MarginContainer/VBoxContainer/CenterContainer/CheckButton.button_pressed
-	Global.sending = false
+	Global.sending = not $Start/HBoxContainer/MarginContainer/VBoxContainer/CenterContainer/CheckButton.button_pressed
 	if Global.sending:
+		$Start/HBoxContainer/MarginContainer/VBoxContainer/StartButton.disabled = true 
+		await Analytics.assign_version()
 		Analytics.send_infos()
+
+	$DebugLabel.text = "Debug label: VERSION = " + str(Global.VERSION) + "\n" + name
+	%HintButtonContainer.create(Global.VERSION)
+	if Global.VERSION == Global.Version.NO_HELP:
+		%HintButton.visible = false
+
 	$Start.queue_free()
 	actual_level.hide()
 	var give_up_layer : MerlinPopup = new_popup("First, know you can give up a level anytime by clicking on the \"Give up\" button.",
