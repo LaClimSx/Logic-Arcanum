@@ -15,6 +15,8 @@ const TWO_BUTTON_PANEL : PackedScene = preload("res://scenes/two_button_panel.ts
 const MERLIN_POPUP : PackedScene = preload("res://scenes/merlin_popup.tscn")
 const LEVEL_QUESTIONS : PackedScene = preload("res://scenes/level_questions.tscn")
 
+const MERLIN_MISTAKE_QUOTES : Array[String] = ["It appears you made at least one mistake, care to try again?", "Something is wrong here, try again maybe?", "There's at least one mistake, retry?", "Close, but there's at least one error. Want to give it another go?", "Almost there, looks like something isn't quite right. Try again?"]
+const MERLIN_WIN_QUOTES : Array[String] = ["Congrats, you found all the shapeshifters, ready for the next level?", "No shapeshifter can hide from you! Ready to tackle the next stage?", "You found them all! Ready for the next level?", "Nice work, you got them all! Ready to move on?"]
 
 var time_passed: float = 0.0
 var stopped: bool = false
@@ -71,7 +73,7 @@ func validate() -> void:
 		$PanelContainer/HBoxContainer.hide()
 		for person: Person in persons:
 			person.reset_markers()
-		var incorrect_popup : MerlinPopup = new_popup("It appears you made at least one mistake, care to try again?", 440, false)
+		var incorrect_popup : MerlinPopup = new_popup(MERLIN_MISTAKE_QUOTES.pick_random(), 440, false)
 		incorrect_popup.set_button_text("Try again")
 		await incorrect_popup.pressed
 		%RightSide.show()
@@ -108,7 +110,7 @@ func end_level(solved: bool = true) -> void:
 	if Global.sending:
 		Analytics.send_level(Global.current_level, time_passed, "completed" if solved else "gave_up", nb_tries, hints_used, hint_times, try_times)
 	if solved:
-		var end_popup : MerlinPopup = new_popup("Congrats, you found all the shapeshifters, ready for the next level?", 460, false)
+		var end_popup : MerlinPopup = new_popup(MERLIN_WIN_QUOTES.pick_random(), 460, false)
 		end_popup.set_button_text("Next Level")
 		end_popup.pressed.connect(show_questions.bind(solved))
 	else:
