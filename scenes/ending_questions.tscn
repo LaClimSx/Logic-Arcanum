@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://dlso6e6okuics"]
+
+[ext_resource type="Texture2D" uid="uid://c2ruxucr3240e" path="res://assets/art/background.png" id="1_cbtt7"]
+[ext_resource type="Theme" uid="uid://dswlx0k1a324t" path="res://assets/theme.tres" id="2_ieh3a"]
+[ext_resource type="Script" uid="uid://e84lf7v22epn" path="res://scripts/ending_questions.gd" id="2_rwa88"]
+[ext_resource type="Texture2D" uid="uid://c5g8bssx0e4rw" path="res://assets/art/rating/submitButtonNormal.png" id="3_ieh3a"]
+[ext_resource type="PackedScene" uid="uid://hit1j7y6ecqv" path="res://scenes/itemized_rating.tscn" id="3_rwa88"]
+[ext_resource type="Texture2D" uid="uid://6urk246mlahb" path="res://assets/art/rating/submitButtonPressed.png" id="4_rwa88"]
+[ext_resource type="Texture2D" uid="uid://bryg7rn7nug32" path="res://assets/art/rating/submitButtonHover.png" id="5_hwg41"]
+[ext_resource type="Theme" uid="uid://ckqpld7gnmyie" path="res://assets/menuTheme.tres" id="5_rwa88"]
+[ext_resource type="StyleBox" uid="uid://ckqikbk40b470" path="res://assets/purple_box_flat.tres" id="6_hwg41"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oqjfw"]
+texture = ExtResource("1_cbtt7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yla2"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.28627452, 0.18431373, 0.43529412, 0.60784316)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3529412, 0.28235295, 0.5372549, 1)
+
+[node name="EndingQuestions" type="Control" unique_id=1017159083]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_ieh3a")
+script = ExtResource("2_rwa88")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=188474449]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_oqjfw")
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer" unique_id=196216104]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/CenterContainer" unique_id=245386360]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=129636891]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Thanks you for playing our game!
+We just have a few last questions for our study:"
+horizontal_alignment = 1
+
+[node name="Familiarity" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=635710108 instance=ExtResource("3_rwa88")]
+unique_name_in_owner = true
+layout_mode = 2
+labels = Array[String](["Not at all familiar", "Slightly familiar", "Moderately familiar", "Very familiar", "Extremely familiar"])
+
+[node name="Improvement" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=25857452 instance=ExtResource("3_rwa88")]
+unique_name_in_owner = true
+layout_mode = 2
+item_name = "Do you believe that you improved since the beginning?"
+labels = Array[String](["I did not improve at all", "Slightly improved", "Moderately improved", "Very much improved", "Extremely improved"])
+
+[node name="GameRating" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=596813589 instance=ExtResource("3_rwa88")]
+unique_name_in_owner = true
+layout_mode = 2
+item_name = "Did you enjoy the game?"
+labels = Array[String](["Not at all", "Slightly enjoyed", "Moderately enjoyed", "Very much enjoyed", "Extremely enjoyed"])
+
+[node name="XP" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1506411340]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_rwa88")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("6_hwg41")
+theme_override_styles/pressed = ExtResource("6_hwg41")
+theme_override_styles/hover = ExtResource("6_hwg41")
+theme_override_styles/disabled = ExtResource("6_hwg41")
+selected = 7
+item_count = 8
+popup/item_0/text = "0-5h per week"
+popup/item_0/id = 0
+popup/item_1/text = "6-10h per week"
+popup/item_1/id = 1
+popup/item_2/text = "11-15h per week"
+popup/item_2/id = 2
+popup/item_3/text = "16-20h per week"
+popup/item_3/id = 3
+popup/item_4/text = "21-25h per week"
+popup/item_4/id = 4
+popup/item_5/text = "26+h per week"
+popup/item_5/id = 5
+popup/item_6/text = "Prefer not to say"
+popup/item_6/id = 7
+popup/item_7/text = "How many hours per week do you play?"
+popup/item_7/id = 6
+popup/item_7/disabled = true
+
+[node name="Age" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=44288440]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_rwa88")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("6_hwg41")
+theme_override_styles/normal_mirrored = ExtResource("6_hwg41")
+theme_override_styles/pressed = ExtResource("6_hwg41")
+theme_override_styles/pressed_mirrored = ExtResource("6_hwg41")
+theme_override_styles/hover = ExtResource("6_hwg41")
+theme_override_styles/hover_mirrored = ExtResource("6_hwg41")
+theme_override_styles/disabled = ExtResource("6_hwg41")
+theme_override_styles/focus = ExtResource("6_hwg41")
+selected = 6
+item_count = 7
+popup/item_0/text = "-18"
+popup/item_0/id = 0
+popup/item_1/text = "18-24"
+popup/item_1/id = 1
+popup/item_2/text = "25-34"
+popup/item_2/id = 2
+popup/item_3/text = "35-44"
+popup/item_3/id = 3
+popup/item_4/text = "45+"
+popup/item_4/id = 4
+popup/item_5/text = "Prefer not to say"
+popup/item_5/id = 6
+popup/item_6/text = "Age"
+popup/item_6/id = 7
+popup/item_6/disabled = true
+
+[node name="Gender" type="OptionButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=702156196]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_rwa88")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("6_hwg41")
+theme_override_styles/normal_mirrored = ExtResource("6_hwg41")
+theme_override_styles/pressed = ExtResource("6_hwg41")
+theme_override_styles/pressed_mirrored = ExtResource("6_hwg41")
+theme_override_styles/hover = ExtResource("6_hwg41")
+theme_override_styles/hover_mirrored = ExtResource("6_hwg41")
+theme_override_styles/hover_pressed = ExtResource("6_hwg41")
+theme_override_styles/hover_pressed_mirrored = ExtResource("6_hwg41")
+theme_override_styles/disabled_mirrored = ExtResource("6_hwg41")
+theme_override_styles/focus = ExtResource("6_hwg41")
+selected = 4
+item_count = 5
+popup/item_0/text = "Woman"
+popup/item_0/id = 0
+popup/item_1/text = "Man"
+popup/item_1/id = 1
+popup/item_2/text = "Non-Binary"
+popup/item_2/id = 2
+popup/item_3/text = "Prefer not to say"
+popup/item_3/id = 3
+popup/item_4/text = "Gender Identity"
+popup/item_4/id = 5
+popup/item_4/disabled = true
+
+[node name="Comments" type="TextEdit" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=719762513]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+theme_override_constants/caret_width = 1
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_0yla2")
+placeholder_text = "Do you have a comment?"
+emoji_menu_enabled = false
+wrap_mode = 1
+virtual_keyboard_enabled = false
+
+[node name="Submit" type="TextureButton" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=769007431]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("3_ieh3a")
+texture_pressed = ExtResource("4_rwa88")
+texture_hover = ExtResource("5_hwg41")
+
+[connection signal="pressed" from="PanelContainer/CenterContainer/VBoxContainer/Submit" to="." method="_on_submit_pressed"]

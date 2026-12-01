@@ -3,6 +3,8 @@ extends Node
 const NB_OF_LEVELS: int = 8
 var current_level: int = 0
 
+var sending: bool = true
+
 enum Version {
 	NO_HELP,
 	ITS,
@@ -23,3 +25,5 @@ func next_level() -> void:
 		current_level += 1
 		var path: String = "res://scenes/levels/level_" + str(current_level) + ".tscn"
 		get_tree().change_scene_to_file(path)
+	else:
+		get_tree().change_scene_to_file("res://scenes/ending_questions.tscn")
