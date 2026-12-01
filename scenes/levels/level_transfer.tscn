@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://de2w83gncyih3" path="res://scenes/levels/level.tscn" id="1_kg33w"]
 [ext_resource type="PackedScene" uid="uid://b2qmulxjiaky" path="res://scenes/person.tscn" id="2_4aewn"]
+[ext_resource type="Script" uid="uid://bw0cdc4ib7hwp" path="res://scripts/level_transfer.gd" id="2_ps0x1"]
 
-[node name="LevelTransferTest" unique_id=1153732440 node_paths=PackedStringArray("point_persons") instance=ExtResource("1_kg33w")]
+[node name="LevelTransfer" unique_id=1153732440 node_paths=PackedStringArray("point_persons") instance=ExtResource("1_kg33w")]
+script = ExtResource("2_ps0x1")
 liar_quantity = 2
 point_persons = [NodePath("PanelContainer/HBoxContainer/VBoxContainer/GridContainer/Person")]
 teach_text = "Think about what happens if someone says there is a shapeshifter in their own class. What role(s) could they have?"

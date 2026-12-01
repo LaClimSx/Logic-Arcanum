@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bovuhytwysmek"]
+
+[ext_resource type="PackedScene" uid="uid://cvrcbsokn46j1" path="res://scenes/merlin_popup.tscn" id="1_t6dpy"]
+[ext_resource type="Texture2D" uid="uid://c2ruxucr3240e" path="res://assets/art/background.png" id="2_r3ga7"]
+[ext_resource type="Script" uid="uid://24ujo52uo5ty" path="res://scripts/transition_final_level.gd" id="3_r3ga7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkxgj"]
+texture = ExtResource("2_r3ga7")
+
+[node name="TransitionFinalLevel" unique_id=1699813564 instance=ExtResource("1_t6dpy")]
+theme_override_styles/panel = SubResource("StyleBoxTexture_lkxgj")
+script = ExtResource("3_r3ga7")
+label_no_help = "Beware, the shapeshifters are getting stronger, can you still find them all?"
+label_with_help = "Beware, the shapeshifters are getting stronger, even I won't be able to help you here."
+
+[node name="HBoxContainer" parent="." index="0" unique_id=1779829617]
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" parent="HBoxContainer" index="1" unique_id=382816657]
+theme_override_constants/margin_right = 50
+
+[node name="Label" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="0" unique_id=2040501221]
+text = "Beware, the shapeshifters are getting stronger, even I won't be able to help you here."
+
+[node name="NextButton" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="1" unique_id=1555169908]
+text = "Attempt"
