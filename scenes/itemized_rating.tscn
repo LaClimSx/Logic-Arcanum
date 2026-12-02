@@ -81,7 +81,7 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox3" unique_id=1777610191]
 layout_mode = 2
-text = "Somewhat familiar"
+text = "Moderately familiar"
 horizontal_alignment = 1
 
 [node name="ItemizedCheckbox4" type="VBoxContainer" parent="PanelContainer/MarginContainer/Checkboxes" unique_id=1788323800]
@@ -96,7 +96,7 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox4" unique_id=390629456]
 layout_mode = 2
-text = "Moderately familiar"
+text = "Very familiar"
 horizontal_alignment = 1
 
 [node name="ItemizedCheckbox5" type="VBoxContainer" parent="PanelContainer/MarginContainer/Checkboxes" unique_id=518366205]

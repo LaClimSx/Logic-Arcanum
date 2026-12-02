@@ -59,25 +59,25 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 item_name = "Level of Difficulty"
-labels = Array[String](["Very difficult", "Difficult", "Neutral", "Easy", "Very easy"])
+labels = Array[String](["Very easy", "Easy", "Neutral", "Difficult", "Very difficult"])
 
 [node name="Frustration" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=246156733 instance=ExtResource("4_myn7e")]
 unique_name_in_owner = true
 layout_mode = 2
 item_name = "Level of Frustration"
-labels = Array[String](["Not frustrating at all", "Slightly frustrating", "Somewhat frustrating", "Moderately frustrating", "Extremely frustrating"])
+labels = Array[String](["Not frustrating at all", "Slightly frustrating", "Moderately frustrating", "Very frustrating", "Extremely frustrating"])
 
 [node name="Boring" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=2119886125 instance=ExtResource("4_myn7e")]
 unique_name_in_owner = true
 layout_mode = 2
 item_name = "Level of Amusement"
-labels = Array[String](["Very boring", "Slightly boring", "Neutral", "Fun", "Very fun"])
+labels = Array[String](["Very boring", "Boring", "Neutral", "Fun", "Very fun"])
 
 [node name="Hints" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=2073058690 instance=ExtResource("4_myn7e")]
 unique_name_in_owner = true
 layout_mode = 2
 item_name = "Did you find the hints useful ?"
-labels = Array[String](["Useless", "Slightly useful", "Somewhat useful", "Moderately useful", "Extremely useful"])
+labels = Array[String](["Useless", "Slightly useful", "Moderately  useful", "Very useful", "Extremely useful"])
 
 [node name="Giveup" type="TextEdit" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=719762513]
 unique_name_in_owner = true

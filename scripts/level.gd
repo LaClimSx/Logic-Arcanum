@@ -73,7 +73,7 @@ func validate() -> void:
 		$PanelContainer/HBoxContainer.hide()
 		for person: Person in persons:
 			person.reset_markers()
-		var incorrect_popup : MerlinPopup = new_popup(MERLIN_MISTAKE_QUOTES.pick_random(), 440, false)
+		var incorrect_popup : MerlinPopup = new_popup(MERLIN_MISTAKE_QUOTES.pick_random(), 0, false)
 		incorrect_popup.set_button_text("Try again")
 		await incorrect_popup.pressed
 		%RightSide.show()
