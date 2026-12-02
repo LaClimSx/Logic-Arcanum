@@ -127,6 +127,8 @@ func _update_frame() -> void:
 	highlight_frame.global_position = highlight_target.global_position - Vector2(pad, pad)
 	highlight_frame.size = highlight_target.size + Vector2(pad, pad) * 2
 
+func _on_give_up_button_pressed() -> void:
+	end_level()
 
 func end_level(_solved: bool = true) -> void:
 	give_up_button.queue_free()

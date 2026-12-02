@@ -76,7 +76,7 @@ alignment = 1
 custom_minimum_size = Vector2(950, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
-text = "Welcome to FindNameGame!
+text = "Welcome to Logic Arcanum!
 
 Our kingdom is being invaded by shapeshifters who always tell lies.
 

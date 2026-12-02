@@ -1,5 +1,5 @@
 extends Control
-class_name LvlQuestions
+class_name LevelQuestions
 
 var level: int
 var gave_up: bool

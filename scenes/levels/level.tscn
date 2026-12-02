@@ -191,6 +191,7 @@ texture_hover = ExtResource("10_8iemx")
 texture_focused = ExtResource("10_8iemx")
 
 [node name="DebugLabel" type="Label" parent="." unique_id=394652646]
+visible = false
 layout_mode = 0
 offset_left = 1486.0
 offset_top = 20.0
@@ -203,5 +204,5 @@ text = "Debug label: VERSION = "
 [connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/ValidateButton" to="." method="_on_validate_button_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/MarginContainer2/RightSide/HintButton" to="." method="_on_hint_button_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/MarginContainer2/RightSide/HintButtonContainer" to="." method="asked_for_hint"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/GiveUpButton" to="." method="end_level" binds= [false]]
+[connection signal="pressed" from="PanelContainer/MarginContainer/GiveUpButton" to="." method="_on_give_up_button_pressed"]
 [connection signal="gui_input" from="DebugLabel" to="." method="_on_debug_label_gui_input"]

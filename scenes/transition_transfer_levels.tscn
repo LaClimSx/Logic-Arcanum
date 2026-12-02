@@ -3,10 +3,24 @@
 [ext_resource type="PackedScene" uid="uid://bovuhytwysmek" path="res://scenes/transition_final_level.tscn" id="1_bmbpi"]
 
 [node name="TransitionTransferLevels" unique_id=1699813564 instance=ExtResource("1_bmbpi")]
-label_no_help = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens.
+label_no_help = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens."
+label_with_help = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens."
 
-From now on, shapeshifters always tell the truth, and innocent people of the same class as shapeshifters tell lies.
+[node name="Label" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="0" unique_id=2040501221]
+text = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens."
+autowrap_mode = 3
+
+[node name="NewRules" type="RichTextLabel" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="1" unique_id=2049312476]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.8748691, 0.85786754, 0.72973394, 1)
+theme_override_colors/font_outline_color = Color(0.06319692, 4.7035777e-05, 0.2209023, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
+bbcode_enabled = true
+text = "From now on, shapeshifters always tell the truth, and innocent people of the same class as shapeshifters tell lies.
 "
-label_with_help = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens.
-
-From now on, shapeshifters always tell the truth, and innocent people of the same class as shapeshifters tell lies."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

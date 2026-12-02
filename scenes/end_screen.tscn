@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ob1114bqwfsh"]
+
+[ext_resource type="Theme" uid="uid://dswlx0k1a324t" path="res://assets/theme.tres" id="1_jc7ji"]
+[ext_resource type="Texture2D" uid="uid://c2ruxucr3240e" path="res://assets/art/background.png" id="2_87vmq"]
+[ext_resource type="Texture2D" uid="uid://c8yoij8csxiop" path="res://assets/art/merlin_fit.png" id="3_g44xs"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wbigs"]
+texture = ExtResource("2_87vmq")
+modulate_color = Color(2.3102762e-06, 0.87417066, 0.85742897, 1)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=358419017]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jc7ji")
+theme_override_styles/panel = SubResource("StyleBoxTexture_wbigs")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=258308106]
+layout_mode = 2
+texture = ExtResource("3_g44xs")
+stretch_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=214598657]
+layout_mode = 2
+theme_override_constants/margin_left = 775
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=557259783]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/CenterContainer" unique_id=354030854]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "You saved the kngdom! Thanks for your help, we hope you had fun doing it. 
+In any case, you sure helped science."
+horizontal_alignment = 1
+autowrap_mode = 3

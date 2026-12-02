@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="PDS"
+config/name="Logic Arcanum"
+config/description="A logic game where you need to identify liars and truth-tellers."
 run/main_scene="uid://cxd811g6xssmj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=240

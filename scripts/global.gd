@@ -53,7 +53,10 @@ func next_level() -> void:
 		current_level += 1
 		get_tree().change_scene_to_file("res://scenes/levels/level_transfer.tscn")
 	else:
-		get_tree().change_scene_to_file("res://scenes/ending_questions.tscn")
+		if sending:
+			get_tree().change_scene_to_file("res://scenes/ending_questions.tscn")
+		else: 
+			get_tree().change_scene_to_file("res://scenes/end_screen.tscn")
 
 
 func transition_to_final() -> void:

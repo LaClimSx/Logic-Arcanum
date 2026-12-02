@@ -58,6 +58,13 @@ func _on_validate_button_pressed() -> void:
 	validation_panel.pressed_1.connect(validate)
 	validation_panel.pressed_2.connect(resume)
 
+func _on_give_up_button_pressed() -> void:
+	stopped = true
+	var validation_panel: TwoButtonPanel = TWO_BUTTON_PANEL.instantiate()
+	add_child(validation_panel)
+	validation_panel.create("Are you sure?", "Yes", "No")
+	validation_panel.pressed_1.connect(end_level.bind(false))
+	validation_panel.pressed_2.connect(resume)
 
 func validate() -> void:
 	nb_tries += 1
@@ -112,14 +119,15 @@ func end_level(solved: bool = true) -> void:
 	if solved:
 		var end_popup : MerlinPopup = new_popup(MERLIN_WIN_QUOTES.pick_random(), 460, false)
 		end_popup.set_button_text("Next Level")
-		end_popup.pressed.connect(show_questions.bind(solved))
+		@warning_ignore("standalone_ternary")
+		end_popup.pressed.connect(show_questions.bind(solved)) if Global.sending else end_popup.pressed.connect(Global.next_level)
 	else:
-		print("given up huh ?")
-		show_questions(solved)
+		@warning_ignore("standalone_ternary")
+		show_questions(solved) if Global.sending else Global.next_level()
 
 
 func show_questions(solved: bool) -> void:
-	var quest_screen: LvlQuestions = LEVEL_QUESTIONS.instantiate()
+	var quest_screen: LevelQuestions = LEVEL_QUESTIONS.instantiate()
 	quest_screen.set_up(Global.current_level, not solved, hints_used)
 	add_child(quest_screen)
 

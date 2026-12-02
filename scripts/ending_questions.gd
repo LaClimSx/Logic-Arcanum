@@ -11,3 +11,4 @@ func _on_submit_pressed() -> void:
 			%XP.selected,
 			%Comments.text
 		)
+	get_tree().change_scene_to_file("res://scenes/end_screen.tscn")

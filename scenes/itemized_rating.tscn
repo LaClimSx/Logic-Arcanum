@@ -5,6 +5,10 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ieh3a"]
 bg_color = Color(0.28627452, 0.18431373, 0.43529412, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_l8lb6"]
 allow_unpress = true
