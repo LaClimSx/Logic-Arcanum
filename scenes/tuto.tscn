@@ -41,7 +41,26 @@ text = "All witches lie"
 [node name="GiveUpButton" parent="PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(912778932) index="0" unique_id=1856128174]
 unique_name_in_owner = true
 
-[node name="Start" type="PanelContainer" parent="." index="2" unique_id=1921642128]
+[node name="SkipContainer" type="MarginContainer" parent="." index="2" unique_id=694401311]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -72.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="SkipButton" type="Button" parent="SkipContainer" index="0" unique_id=625998899]
+layout_mode = 2
+text = "Skip Tutorial"
+
+[node name="Start" type="PanelContainer" parent="." index="3" unique_id=1921642128]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -120,7 +139,7 @@ texture_normal = ExtResource("4_kisrk")
 texture_pressed = ExtResource("5_onjet")
 texture_hover = ExtResource("6_ser3y")
 
-[node name="Hint1" type="Label" parent="." index="3" unique_id=1809272777]
+[node name="Hint1" type="Label" parent="." index="4" unique_id=1809272777]
 visible = false
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 0
@@ -132,4 +151,5 @@ theme_override_font_sizes/font_size = 28
 text = "Highlighted persons give useful information to advance"
 autowrap_mode = 3
 
+[connection signal="pressed" from="SkipContainer/SkipButton" to="." method="_on_skip_button_pressed"]
 [connection signal="pressed" from="Start/HBoxContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

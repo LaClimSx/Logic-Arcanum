@@ -31,7 +31,10 @@ func _on_start_button_pressed() -> void:
 		$Start/HBoxContainer/MarginContainer/VBoxContainer/StartButton.disabled = true 
 		await Analytics.assign_version()
 		Analytics.send_infos()
-
+		
+	if Global.sending:
+		$SkipContainer.queue_free()
+		
 	$DebugLabel.text = "Debug label: VERSION = " + str(Global.VERSION) + "\n" + name
 	%HintButtonContainer.create(Global.VERSION)
 	if Global.VERSION == Global.Version.NO_HELP:
@@ -137,3 +140,7 @@ func _on_validate_button_pressed() -> void:
 	if is_correct():
 		for person: Person in persons: 
 			person.reveal_guilty(true)
+
+
+func _on_skip_button_pressed() -> void:
+	Global.next_level()

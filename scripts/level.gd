@@ -28,6 +28,10 @@ var hint_times: Array[float] = []
 var try_times: Array[float] = []
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		$DebugLabel.show()
+	else:
+		$DebugLabel.hide()
 	$DebugLabel.text = "Debug label: VERSION = " + str(Global.VERSION) + "\n" + name
 	%LiarLabel.text = "Find the 1 liar" if liar_quantity == 1 else "Find the " + str(liar_quantity) + " liars" 
 	%HintButtonContainer.visible = false
