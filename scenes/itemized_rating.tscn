@@ -23,11 +23,12 @@ checkbox_labels = [NodePath("PanelContainer/MarginContainer/Checkboxes/ItemizedC
 
 [node name="Item" type="Label" parent="." unique_id=2144122853]
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 27
 text = "How familiar are you with logic games?"
 horizontal_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1431031590]
+custom_minimum_size = Vector2(900, 60)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ieh3a")
 
@@ -55,6 +56,7 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox" unique_id=268423521]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Not at all familiar"
 horizontal_alignment = 1
 
@@ -70,6 +72,7 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox2" unique_id=1026652965]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Slightly familiar"
 horizontal_alignment = 1
 
@@ -85,6 +88,7 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox3" unique_id=1777610191]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Moderately familiar"
 horizontal_alignment = 1
 
@@ -100,6 +104,7 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox4" unique_id=390629456]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Very familiar"
 horizontal_alignment = 1
 
@@ -115,5 +120,6 @@ button_group = SubResource("ButtonGroup_l8lb6")
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/Checkboxes/ItemizedCheckbox5" unique_id=341252823]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Extremely familiar"
 horizontal_alignment = 1

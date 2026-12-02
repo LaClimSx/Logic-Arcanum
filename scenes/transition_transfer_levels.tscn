@@ -2,25 +2,42 @@
 
 [ext_resource type="PackedScene" uid="uid://bovuhytwysmek" path="res://scenes/transition_final_level.tscn" id="1_bmbpi"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmbpi"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.28627452, 0.18431373, 0.43529412, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [node name="TransitionTransferLevels" unique_id=1699813564 instance=ExtResource("1_bmbpi")]
 label_no_help = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens."
 label_with_help = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens."
 
 [node name="Label" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="0" unique_id=2040501221]
+theme_override_colors/font_color = Color(0.84986085, 0.8354062, 0.7851873, 1)
 text = "You're two rooms away from saving the kingdom! The last shapeshifters are the most powerful. With their psychic powers, they can mind control innocent citizens."
 autowrap_mode = 3
 
-[node name="NewRules" type="RichTextLabel" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="1" unique_id=2049312476]
+[node name="NewRules" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="1" unique_id=1418191683]
+custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
-theme_override_colors/default_color = Color(0.8748691, 0.85786754, 0.72973394, 1)
-theme_override_colors/font_outline_color = Color(0.06319692, 4.7035777e-05, 0.2209023, 1)
-theme_override_constants/outline_size = 20
-theme_override_font_sizes/normal_font_size = 50
-theme_override_font_sizes/bold_font_size = 50
-bbcode_enabled = true
-text = "From now on, shapeshifters always tell the truth, and innocent people of the same class as shapeshifters tell lies.
-"
-fit_content = true
-scroll_active = false
+theme_override_colors/font_shadow_color = Color(0.015686275, 0, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.28627452, 0.18431373, 0.43529412, 1)
+theme_override_constants/shadow_offset_x = -10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/shadow_outline_size = 39
+theme_override_font_sizes/font_size = 50
+text = "From now on, shapeshifters always tell the truth, and innocent people of the same class as shapeshifters tell lies."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(2078258848) index="2" unique_id=1589619933]
+visible = false
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bmbpi")

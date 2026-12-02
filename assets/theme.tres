@@ -44,6 +44,16 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="DPITexture" id="DPITexture_wl1kw"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"3\"/></svg>
+"
+base_scale = 1.5
+
+[sub_resource type="DPITexture" id="DPITexture_lu33j"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
+"
+base_scale = 1.5
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_614v3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2pqw"]
@@ -92,12 +102,15 @@ Button/styles/disabled = SubResource("StyleBoxFlat_wycmq")
 Button/styles/hover = SubResource("StyleBoxFlat_5x3i2")
 Button/styles/normal = SubResource("StyleBoxFlat_wl1kw")
 Button/styles/pressed = SubResource("StyleBoxFlat_lu33j")
+CheckBox/icons/radio_checked = SubResource("DPITexture_wl1kw")
+CheckBox/icons/radio_unchecked = SubResource("DPITexture_lu33j")
 CheckBox/styles/disabled = SubResource("StyleBoxEmpty_614v3")
 CheckBox/styles/focus = SubResource("StyleBoxFlat_x2pqw")
 CheckBox/styles/hover = SubResource("StyleBoxEmpty_gu47s")
 CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_xq6cs")
 CheckBox/styles/normal = SubResource("StyleBoxEmpty_1y1l2")
 CheckBox/styles/pressed = SubResource("StyleBoxEmpty_swn50")
+OptionButton/font_sizes/font_size = 25
 OptionButton/styles/disabled = ExtResource("1_wl1kw")
 OptionButton/styles/focus = SubResource("StyleBoxEmpty_wl1kw")
 OptionButton/styles/hover = ExtResource("1_wl1kw")
