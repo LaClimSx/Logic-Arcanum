@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://da7ksoj6rrj3u"]
 
 [ext_resource type="PackedScene" uid="uid://de2w83gncyih3" path="res://scenes/levels/level.tscn" id="1_3gnas"]
+[ext_resource type="Script" uid="uid://bw0cdc4ib7hwp" path="res://scripts/level_transfer.gd" id="2_66l7w"]
 
 [node name="LevelTransferTuto" unique_id=1153732440 node_paths=PackedStringArray("point_persons") instance=ExtResource("1_3gnas")]
-point_persons = [NodePath("PanelContainer/HBoxContainer/VBoxContainer/GridContainer/Person3")]
-teach_text = "Remember, shapeshifters tell the truth now. If someone says they are not a shapeshifter, it has to be true."
-bottom_out_text = "A2 says they are not a shapeshifter. If they were one, it would be a lie, and shapeshifters tell the truth, so they are not a shapeshifter. This means there is a shapeshifting oraclem who tells the truth, and the other two lie. B1 says something true, so they must be a shapeshifter. We can check that if that is the case, the other ones do lie."
+script = ExtResource("2_66l7w")
+point_persons = []
+teach_text = ""
+bottom_out_text = ""
 
 [node name="Person" parent="PanelContainer/HBoxContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1456320327) index="0" unique_id=1970352386]
 group = 1
