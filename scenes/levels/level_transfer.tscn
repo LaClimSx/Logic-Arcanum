@@ -11,6 +11,24 @@ point_persons = [NodePath("PanelContainer/HBoxContainer/VBoxContainer/GridContai
 teach_text = "Think about what happens if someone says there is a shapeshifter in their own class. What role(s) could they have?"
 bottom_out_text = "If we inspect A1, we can see they have to be a shapeshifter to avoid creating a contradiction. Next, A2 and B3 have to be innocent, because someone claiming their own innocence has to be innocent, no matter if they lie or tell the truth. This means A3 lies, so they are innocent. If A3 lies, there must be a shapeshifting wizard, so all witches are innocent, and therefore tell the truth. By C1, we know that B1 is innocent, meaning the second shapeshifter is the last wizard, C3."
 
+[node name="MarginContainer" parent="PanelContainer/HBoxContainer" parent_id_path=PackedInt32Array(585180960) index="0" unique_id=1529071435]
+theme_override_constants/margin_top = 500
+
+[node name="NewRules" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1213173831) index="2" unique_id=1065193416]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.015686275, 0, 0.21176471, 1)
+theme_override_colors/font_outline_color = Color(0.28627452, 0.18431373, 0.43529412, 1)
+theme_override_constants/shadow_offset_x = -10
+theme_override_constants/shadow_offset_y = 10
+theme_override_constants/shadow_outline_size = 39
+theme_override_font_sizes/font_size = 32
+text = "Shapeshifters always tell the truth.
+Innocent people of the same class as shapeshifters tell lies."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="GridContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(1446626616) index="1" unique_id=1456320327]
 columns = 3
 

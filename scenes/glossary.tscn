@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dw4rt2cevp11b"]
+
+[ext_resource type="Theme" uid="uid://dswlx0k1a324t" path="res://assets/theme.tres" id="1_wyetu"]
+[ext_resource type="Texture2D" uid="uid://bstgrpe418ubj" path="res://assets/art/Terminology.png" id="2_d0xp1"]
+[ext_resource type="Script" uid="uid://dg5n7b4v41fac" path="res://scripts/glossary.gd" id="3_db0fu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wbigs"]
+bg_color = Color(0.03529412, 0.019607844, 0.08235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="Glossary" type="PanelContainer" unique_id=968787891]
+process_mode = 3
+custom_minimum_size = Vector2(1010, 960)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wyetu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_wbigs")
+script = ExtResource("3_db0fu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=15758758]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_d0xp1")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=634833302]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=587090970]
+layout_mode = 2
+text = "Close"
+
+[connection signal="pressed" from="MarginContainer/Button" to="." method="_on_button_pressed"]

@@ -14,6 +14,7 @@ class_name Level
 const TWO_BUTTON_PANEL : PackedScene = preload("res://scenes/two_button_panel.tscn")
 const MERLIN_POPUP : PackedScene = preload("res://scenes/merlin_popup.tscn")
 const LEVEL_QUESTIONS : PackedScene = preload("res://scenes/level_questions.tscn")
+const GLOSSARY_PATH: String = "res://scenes/glossary.tscn"
 
 const MERLIN_MISTAKE_QUOTES : Array[String] = ["It appears you made at least one mistake, care to try again?", "Something is wrong here, try again maybe?", "There's at least one mistake, retry?", "Close, but there's at least one error. Want to give it another go?", "Almost there, looks like something isn't quite right. Try again?"]
 const MERLIN_WIN_QUOTES : Array[String] = ["Congrats, you found all the shapeshifters, ready for the next level?", "No shapeshifter can hide from you! Ready to tackle the next stage?", "You found them all! Ready for the next level?", "Nice work, you got them all! Ready to move on?"]
@@ -182,6 +183,14 @@ func bottom_out_hint() -> void:
 func edit_hint_text(txt: String, additive: bool = true) -> void:
 	hint_text.text = hint_text.text + txt + "\n \n" if additive else txt
 
+
+#Other
+func _on_glossary_button_pressed() -> void:
+	get_tree().paused = true
+	var glossary_scene : PackedScene = load(GLOSSARY_PATH)
+	var glossary: Glossary = glossary_scene.instantiate()
+	add_child(glossary)
+	glossary.closed.connect(func() -> void: get_tree().paused = false)
 
 #HELPER FUNCS
 

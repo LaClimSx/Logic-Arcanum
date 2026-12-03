@@ -17,6 +17,7 @@ func _ready() -> void:
 	%HintButtonContainer.visible = false
 	edit_hint_text("", false)
 	stopped = false
+	%GlossaryButton.hide()
 	$Start.show()
 	$Hint1.hide()
 
@@ -53,6 +54,7 @@ func _marker_layer() -> void:
 	unhighlight()
 	if give_up_button: give_up_button.queue_free()
 	actual_level.show()
+	%GlossaryButton.show()
 	hint_button.hide()
 	validate_button.hide()
 	var marker_layer : MerlinPopup = new_popup("Use the rounded markers to write down useful info. Right click to reset a marker.")

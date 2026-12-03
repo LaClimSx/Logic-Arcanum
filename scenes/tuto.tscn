@@ -29,6 +29,7 @@ text = "Everyone is lying"
 [node name="Person2" parent="PanelContainer/HBoxContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1456320327) index="1" unique_id=955561553]
 group = 2
 is_shapeshifter = false
+text = "My left neighbor is lying"
 
 [node name="Person3" parent="PanelContainer/HBoxContainer/VBoxContainer/GridContainer" parent_id_path=PackedInt32Array(1456320327) index="2" unique_id=301645523]
 group = 1

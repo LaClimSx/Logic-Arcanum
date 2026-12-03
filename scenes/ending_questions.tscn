@@ -94,7 +94,7 @@ popup/item_5/text = "26+h per week"
 popup/item_5/id = 5
 popup/item_6/text = "Prefer not to say"
 popup/item_6/id = 7
-popup/item_7/text = "How many hours per week do you play?"
+popup/item_7/text = "How many hours per week do you play games?"
 popup/item_7/id = 6
 popup/item_7/disabled = true
 

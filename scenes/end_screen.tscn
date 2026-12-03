@@ -33,7 +33,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(1100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
-text = "You saved the kngdom! Thanks for your help, we hope you had fun doing it. 
+text = "You saved the kingdom! Thanks for your help, we hope you had fun doing it. 
 In any case, you sure helped science."
 horizontal_alignment = 1
 autowrap_mode = 3
