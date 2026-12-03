@@ -15,6 +15,8 @@ config/description="A logic game where you need to identify liars and truth-tell
 run/main_scene="uid://cxd811g6xssmj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=240
+boot_splash/image="uid://pyqhfa1eciof"
+config/icon="uid://d3v5pnfaxam23"
 
 [autoload]
 
