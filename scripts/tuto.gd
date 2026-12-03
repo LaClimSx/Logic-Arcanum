@@ -13,6 +13,10 @@ var highlight_target: Control
 @onready var hint_button : TextureButton = %HintButton
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		$DebugLabel.show()
+	else:
+		$DebugLabel.hide()
 	%LiarLabel.text = "Find the 1 liar" if liar_quantity == 1 else "Find the " + str(liar_quantity) + " liars" 
 	%HintButtonContainer.visible = false
 	edit_hint_text("", false)
