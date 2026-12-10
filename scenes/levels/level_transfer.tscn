@@ -12,7 +12,7 @@ teach_text = "Think about what happens if someone says there is a shapeshifter i
 bottom_out_text = "If we inspect A1, we can see they have to be a shapeshifter to avoid creating a contradiction. Next, A2 and B3 have to be innocent, because someone claiming their own innocence has to be innocent, no matter if they lie or tell the truth. This means A3 lies, so they are innocent. If A3 lies, there must be a shapeshifting wizard, so all witches are innocent, and therefore tell the truth. By C1, we know that B1 is innocent, meaning the second shapeshifter is the last wizard, C3."
 
 [node name="MarginContainer" parent="PanelContainer/HBoxContainer" parent_id_path=PackedInt32Array(585180960) index="0" unique_id=1529071435]
-theme_override_constants/margin_top = 500
+theme_override_constants/margin_top = 150
 
 [node name="NewRules" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1213173831) index="2" unique_id=1065193416]
 custom_minimum_size = Vector2(1, 1)

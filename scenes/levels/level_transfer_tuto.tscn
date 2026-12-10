@@ -10,7 +10,7 @@ teach_text = "Remember, shapeshifters tell the truth now. If someone says they a
 bottom_out_text = "A2 says they are not a shapeshifter. If they were one, it would be a lie, and shapeshifters tell the truth, so they are not a shapeshifter. This means there is a shapeshifting oraclem who tells the truth, and the other two lie. B1 says something true, so they must be a shapeshifter. We can check that if that is the case, the other ones do lie."
 
 [node name="MarginContainer" parent="PanelContainer/HBoxContainer" parent_id_path=PackedInt32Array(585180960) index="0" unique_id=1529071435]
-theme_override_constants/margin_top = 500
+theme_override_constants/margin_top = 150
 
 [node name="NewRules" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1213173831) index="2" unique_id=22477098]
 custom_minimum_size = Vector2(1, 1)

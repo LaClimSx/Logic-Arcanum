@@ -9,6 +9,7 @@ var highlight_target: Control
 @onready var give_up_button : TextureButton = %GiveUpButton
 @onready var marker_button: TextureButton = $PanelContainer/HBoxContainer/VBoxContainer/GridContainer/Person/MarginContainer/HBoxContainer/MarkerButton
 @onready var bookmark_button: TextureButton = $PanelContainer/HBoxContainer/VBoxContainer/GridContainer/Person/MarginContainer/HBoxContainer/BookmarkButton
+@onready var glossary_button: Button = %GlossaryButton
 @onready var validate_button: Button = %ValidateButton
 @onready var hint_button : TextureButton = %HintButton
 
@@ -78,7 +79,16 @@ func _bookmark_layer() -> void:
 	await bookmark_button.pressed
 	unhighlight()
 	bookmark_layer.enable()
-	bookmark_layer.pressed.connect(_validate_layer)
+	bookmark_layer.pressed.connect(_glossary_layer)
+
+
+func _glossary_layer() -> void:
+	var glossary_layer : MerlinPopup = new_popup("Find additional information by reading the glossary")
+	highlight(glossary_button)
+	await glossary_button.pressed
+	unhighlight()
+	glossary_layer.enable()
+	glossary_layer.pressed.connect(_validate_layer)
 
 
 func _validate_layer() -> void:

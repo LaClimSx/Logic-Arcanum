@@ -15,6 +15,8 @@ func _ready() -> void:
 	for i in range(checkbox_labels.size()):
 		checkbox_labels[i].text = labels[i]
 
+func set_item_name(txt: String) -> void:
+	$Item.text = txt
 
 func get_selected_index() -> int:
 	if button_group.get_pressed_button():
