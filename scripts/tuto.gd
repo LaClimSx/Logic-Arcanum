@@ -9,14 +9,20 @@ var highlight_target: Control
 @onready var give_up_button : TextureButton = %GiveUpButton
 @onready var marker_button: TextureButton = $PanelContainer/HBoxContainer/VBoxContainer/GridContainer/Person/MarginContainer/HBoxContainer/MarkerButton
 @onready var bookmark_button: TextureButton = $PanelContainer/HBoxContainer/VBoxContainer/GridContainer/Person/MarginContainer/HBoxContainer/BookmarkButton
+@onready var glossary_button: Button = %GlossaryButton
 @onready var validate_button: Button = %ValidateButton
 @onready var hint_button : TextureButton = %HintButton
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		$DebugLabel.show()
+	else:
+		$DebugLabel.hide()
 	%LiarLabel.text = "Find the 1 liar" if liar_quantity == 1 else "Find the " + str(liar_quantity) + " liars" 
 	%HintButtonContainer.visible = false
 	edit_hint_text("", false)
 	stopped = false
+	%GlossaryButton.hide()
 	$Start.show()
 	$Hint1.hide()
 
@@ -31,7 +37,10 @@ func _on_start_button_pressed() -> void:
 		$Start/HBoxContainer/MarginContainer/VBoxContainer/StartButton.disabled = true 
 		await Analytics.assign_version()
 		Analytics.send_infos()
-
+		
+	if Global.sending:
+		$SkipContainer.queue_free()
+		
 	$DebugLabel.text = "Debug label: VERSION = " + str(Global.VERSION) + "\n" + name
 	%HintButtonContainer.create(Global.VERSION)
 	if Global.VERSION == Global.Version.NO_HELP:
@@ -50,6 +59,7 @@ func _marker_layer() -> void:
 	unhighlight()
 	if give_up_button: give_up_button.queue_free()
 	actual_level.show()
+	%GlossaryButton.show()
 	hint_button.hide()
 	validate_button.hide()
 	var marker_layer : MerlinPopup = new_popup("Use the rounded markers to write down useful info. Right click to reset a marker.")
@@ -69,7 +79,16 @@ func _bookmark_layer() -> void:
 	await bookmark_button.pressed
 	unhighlight()
 	bookmark_layer.enable()
-	bookmark_layer.pressed.connect(_validate_layer)
+	bookmark_layer.pressed.connect(_glossary_layer)
+
+
+func _glossary_layer() -> void:
+	var glossary_layer : MerlinPopup = new_popup("Find additional information by reading the glossary")
+	highlight(glossary_button)
+	await glossary_button.pressed
+	unhighlight()
+	glossary_layer.enable()
+	glossary_layer.pressed.connect(_validate_layer)
 
 
 func _validate_layer() -> void:
@@ -127,6 +146,8 @@ func _update_frame() -> void:
 	highlight_frame.global_position = highlight_target.global_position - Vector2(pad, pad)
 	highlight_frame.size = highlight_target.size + Vector2(pad, pad) * 2
 
+func _on_give_up_button_pressed() -> void:
+	end_level()
 
 func end_level(_solved: bool = true) -> void:
 	give_up_button.queue_free()
@@ -135,3 +156,7 @@ func _on_validate_button_pressed() -> void:
 	if is_correct():
 		for person: Person in persons: 
 			person.reveal_guilty(true)
+
+
+func _on_skip_button_pressed() -> void:
+	Global.next_level()

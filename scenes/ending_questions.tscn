@@ -52,7 +52,7 @@ theme_override_constants/separation = 30
 
 [node name="Label" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=129636891]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 36
 text = "Thanks you for playing our game!
 We just have a few last questions for our study:"
 horizontal_alignment = 1
@@ -78,7 +78,6 @@ labels = Array[String](["Not at all", "Slightly enjoyed", "Moderately enjoyed", 
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_rwa88")
-theme_override_font_sizes/font_size = 20
 selected = 7
 item_count = 8
 popup/item_0/text = "0-5h per week"
@@ -95,7 +94,7 @@ popup/item_5/text = "26+h per week"
 popup/item_5/id = 5
 popup/item_6/text = "Prefer not to say"
 popup/item_6/id = 7
-popup/item_7/text = "How many hours per week do you play?"
+popup/item_7/text = "How many hours per week do you play games?"
 popup/item_7/id = 6
 popup/item_7/disabled = true
 
@@ -103,7 +102,6 @@ popup/item_7/disabled = true
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_rwa88")
-theme_override_font_sizes/font_size = 20
 selected = 6
 item_count = 7
 popup/item_0/text = "-18"
@@ -126,7 +124,6 @@ popup/item_6/disabled = true
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_rwa88")
-theme_override_font_sizes/font_size = 20
 selected = 4
 item_count = 5
 popup/item_0/text = "Woman"

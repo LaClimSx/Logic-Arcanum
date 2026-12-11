@@ -46,8 +46,6 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 400
-theme_override_constants/margin_bottom = 400
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer" unique_id=1213173831]
 layout_mode = 2
@@ -88,6 +86,7 @@ horizontal_alignment = 1
 [node name="GridContainer" type="GridContainer" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1456320327]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 12
 columns = 2
@@ -175,14 +174,14 @@ theme_override_font_sizes/bold_italics_font_size = 32
 theme_override_font_sizes/italics_font_size = 32
 theme_override_font_sizes/mono_font_size = 32
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=912778932]
+[node name="GiveUpContainer" type="MarginContainer" parent="PanelContainer" unique_id=912778932]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
 
-[node name="GiveUpButton" type="TextureButton" parent="PanelContainer/MarginContainer" unique_id=1856128174]
+[node name="GiveUpButton" type="TextureButton" parent="PanelContainer/GiveUpContainer" unique_id=1856128174]
 custom_minimum_size = Vector2(237, 79)
 layout_mode = 2
 texture_normal = ExtResource("8_olg7q")
@@ -190,12 +189,30 @@ texture_pressed = ExtResource("9_t1rx8")
 texture_hover = ExtResource("10_8iemx")
 texture_focused = ExtResource("10_8iemx")
 
+[node name="GlossaryContainer" type="MarginContainer" parent="PanelContainer" unique_id=1494739295]
+custom_minimum_size = Vector2(200, 89)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="GlossaryButton" type="Button" parent="PanelContainer/GlossaryContainer" unique_id=1448583530]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Glossary"
+
 [node name="DebugLabel" type="Label" parent="." unique_id=394652646]
-layout_mode = 0
-offset_left = 1486.0
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 340.0
 offset_top = 20.0
-offset_right = 1847.0
+offset_right = 701.0
 offset_bottom = 58.0
+grow_horizontal = 2
 mouse_filter = 0
 theme_override_font_sizes/font_size = 32
 text = "Debug label: VERSION = "
@@ -203,5 +220,6 @@ text = "Debug label: VERSION = "
 [connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/ValidateButton" to="." method="_on_validate_button_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/MarginContainer2/RightSide/HintButton" to="." method="_on_hint_button_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/MarginContainer2/RightSide/HintButtonContainer" to="." method="asked_for_hint"]
-[connection signal="pressed" from="PanelContainer/MarginContainer/GiveUpButton" to="." method="end_level" binds= [false]]
+[connection signal="pressed" from="PanelContainer/GiveUpContainer/GiveUpButton" to="." method="_on_give_up_button_pressed"]
+[connection signal="pressed" from="PanelContainer/GlossaryContainer/GlossaryButton" to="." method="_on_glossary_button_pressed"]
 [connection signal="gui_input" from="DebugLabel" to="." method="_on_debug_label_gui_input"]

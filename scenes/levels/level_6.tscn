@@ -44,7 +44,7 @@ text = "There is no wizard that lies"
 [node name="Person8" parent="PanelContainer/HBoxContainer/VBoxContainer/GridContainer" index="7" unique_id=74820169 instance=ExtResource("2_g44gb")]
 layout_mode = 2
 group = 1
-text = "There are as many witch truth-tellers as oracles"
+text = "There are as many witch truth-tellers as oracle truth-tellers."
 
 [node name="Person9" parent="PanelContainer/HBoxContainer/VBoxContainer/GridContainer" index="8" unique_id=1436297446 instance=ExtResource("2_g44gb")]
 layout_mode = 2

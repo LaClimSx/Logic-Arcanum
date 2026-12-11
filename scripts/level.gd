@@ -14,6 +14,7 @@ class_name Level
 const TWO_BUTTON_PANEL : PackedScene = preload("res://scenes/two_button_panel.tscn")
 const MERLIN_POPUP : PackedScene = preload("res://scenes/merlin_popup.tscn")
 const LEVEL_QUESTIONS : PackedScene = preload("res://scenes/level_questions.tscn")
+const GLOSSARY_PATH: String = "res://scenes/glossary.tscn"
 
 const MERLIN_MISTAKE_QUOTES : Array[String] = ["It appears you made at least one mistake, care to try again?", "Something is wrong here, try again maybe?", "There's at least one mistake, retry?", "Close, but there's at least one error. Want to give it another go?", "Almost there, looks like something isn't quite right. Try again?"]
 const MERLIN_WIN_QUOTES : Array[String] = ["Congrats, you found all the shapeshifters, ready for the next level?", "No shapeshifter can hide from you! Ready to tackle the next stage?", "You found them all! Ready for the next level?", "Nice work, you got them all! Ready to move on?"]
@@ -28,6 +29,10 @@ var hint_times: Array[float] = []
 var try_times: Array[float] = []
 
 func _ready() -> void:
+	if OS.is_debug_build():
+		$DebugLabel.show()
+	else:
+		$DebugLabel.hide()
 	$DebugLabel.text = "Debug label: VERSION = " + str(Global.VERSION) + "\n" + name
 	%LiarLabel.text = "Find the 1 liar" if liar_quantity == 1 else "Find the " + str(liar_quantity) + " liars" 
 	%HintButtonContainer.visible = false
@@ -58,6 +63,13 @@ func _on_validate_button_pressed() -> void:
 	validation_panel.pressed_1.connect(validate)
 	validation_panel.pressed_2.connect(resume)
 
+func _on_give_up_button_pressed() -> void:
+	stopped = true
+	var validation_panel: TwoButtonPanel = TWO_BUTTON_PANEL.instantiate()
+	add_child(validation_panel)
+	validation_panel.create("Are you sure?", "Yes", "No")
+	validation_panel.pressed_1.connect(end_level.bind(false))
+	validation_panel.pressed_2.connect(resume)
 
 func validate() -> void:
 	nb_tries += 1
@@ -73,7 +85,7 @@ func validate() -> void:
 		$PanelContainer/HBoxContainer.hide()
 		for person: Person in persons:
 			person.reset_markers()
-		var incorrect_popup : MerlinPopup = new_popup(MERLIN_MISTAKE_QUOTES.pick_random(), 440, false)
+		var incorrect_popup : MerlinPopup = new_popup(MERLIN_MISTAKE_QUOTES.pick_random(), 0, false)
 		incorrect_popup.set_button_text("Try again")
 		await incorrect_popup.pressed
 		%RightSide.show()
@@ -112,14 +124,15 @@ func end_level(solved: bool = true) -> void:
 	if solved:
 		var end_popup : MerlinPopup = new_popup(MERLIN_WIN_QUOTES.pick_random(), 460, false)
 		end_popup.set_button_text("Next Level")
-		end_popup.pressed.connect(show_questions.bind(solved))
+		@warning_ignore("standalone_ternary")
+		end_popup.pressed.connect(show_questions.bind(solved)) if Global.sending else end_popup.pressed.connect(Global.next_level)
 	else:
-		print("given up huh ?")
-		show_questions(solved)
+		@warning_ignore("standalone_ternary")
+		show_questions(solved) if Global.sending else Global.next_level()
 
 
 func show_questions(solved: bool) -> void:
-	var quest_screen: LvlQuestions = LEVEL_QUESTIONS.instantiate()
+	var quest_screen: LevelQuestions = LEVEL_QUESTIONS.instantiate()
 	quest_screen.set_up(Global.current_level, not solved, hints_used)
 	add_child(quest_screen)
 
@@ -170,6 +183,14 @@ func bottom_out_hint() -> void:
 func edit_hint_text(txt: String, additive: bool = true) -> void:
 	hint_text.text = hint_text.text + txt + "\n \n" if additive else txt
 
+
+#Other
+func _on_glossary_button_pressed() -> void:
+	get_tree().paused = true
+	var glossary_scene : PackedScene = load(GLOSSARY_PATH)
+	var glossary: Glossary = glossary_scene.instantiate()
+	add_child(glossary)
+	glossary.closed.connect(func() -> void: get_tree().paused = false)
 
 #HELPER FUNCS
 

@@ -3,7 +3,7 @@ extends Node
 const NB_OF_LEVELS: int = 8
 var current_level: int = 0
 
-var sending: bool = true
+var sending: bool = false
 
 enum Version {
 	NO_HELP,
@@ -21,6 +21,7 @@ func _ready() -> void:
 	VERSION = rng.randi_range(0, 3) as Version
 
 #This has become very ugly with the transitions, might refactor later with something smooth
+#Current order of levels: 0 (tuto), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (with transitions between 7 and 8 and 8 and 9)
 func next_level() -> void:
 	# Case after transition to final level -> final level
 	if current_level == -1:
@@ -53,7 +54,10 @@ func next_level() -> void:
 		current_level += 1
 		get_tree().change_scene_to_file("res://scenes/levels/level_transfer.tscn")
 	else:
-		get_tree().change_scene_to_file("res://scenes/ending_questions.tscn")
+		if sending:
+			get_tree().change_scene_to_file("res://scenes/ending_questions.tscn")
+		else: 
+			get_tree().change_scene_to_file("res://scenes/end_screen.tscn")
 
 
 func transition_to_final() -> void:

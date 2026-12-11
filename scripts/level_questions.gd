@@ -1,5 +1,5 @@
 extends Control
-class_name LvlQuestions
+class_name LevelQuestions
 
 var level: int
 var gave_up: bool
@@ -13,6 +13,8 @@ func set_up(lvl:int, gaveup:bool, hints:bool) -> void:
 func _ready() -> void:
 	%Hints.visible = used_hints
 	%Giveup.visible = gave_up
+	if Global.VERSION == Global.Version.BOTTOM_OUT:
+		%Hints.set_item_name("Did you find the solution useful ?")
 
 func _on_submit_pressed() -> void:
 	if Global.sending :

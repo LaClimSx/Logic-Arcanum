@@ -82,8 +82,11 @@ func _send(node: String, method: int, data: Dictionary) -> void:
 
 	var http := HTTPRequest.new()
 	add_child(http)
-	http.request_completed.connect(func(_result, code, _headers, body):
-		if code != 200:
+	@warning_ignore("untyped_declaration")
+	http.request_completed.connect(func(result, code, _headers, body):
+		if result != HTTPRequest.RESULT_SUCCESS:
+			push_warning("Analytics '%s' network failure (result %d)" % [node, result])
+		elif code != 200:
 			push_warning("Analytics '%s' failed (%d): %s" % [node, code, body.get_string_from_utf8()])
 		http.queue_free())
 	http.request(url, ["Content-Type: application/json"], method, JSON.stringify(data))
@@ -94,6 +97,11 @@ func assign_version() -> void:
 	var url := "%s/counter.json" % DB_URL
 	for attempt in 5:
 		var res := await _request(url, ["X-Firebase-ETag: true"], HTTPClient.METHOD_GET)
+		if res.result != HTTPRequest.RESULT_SUCCESS:
+			# Network-level failure (2 = CANT_CONNECT, 13 = TIMEOUT...) -> wait and retry
+			push_warning("assign_version: GET failed (result %d), attempt %d" % [res.result, attempt + 1])
+			await get_tree().create_timer(0.5 * (attempt + 1)).timeout
+			continue
 		if res.code != 200:
 			return
 		var etag := _get_header(res.headers, "etag")
@@ -103,16 +111,26 @@ func assign_version() -> void:
 		if res.code == 200:
 			Global.VERSION = count % 4 as Global.Version
 			return
-		# 412 = someone else incremented in between -> try again
+		# 412 = someone else incremented in between, or network failure -> try again
 
 
 func _request(url: String, headers: PackedStringArray, method: int, body: String = "") -> Dictionary:
 	var http := HTTPRequest.new()
+	http.timeout = 10.0
 	add_child(http)
-	http.request(url, headers, method, body)
+	var err := http.request(url, headers, method, body)
+	if err != OK:
+		http.queue_free()
+		return {"result": HTTPRequest.RESULT_REQUEST_FAILED, "code": 0, "headers": PackedStringArray(), "body": null}
 	var r: Array = await http.request_completed  # [result, code, headers, body]
 	http.queue_free()
-	return {"code": r[1], "headers": r[2], "body": JSON.parse_string(r[3].get_string_from_utf8())}
+	var text: String = r[3].get_string_from_utf8()
+	var parsed: Variant = null
+	if text != "":
+		var json := JSON.new()
+		if json.parse(text) == OK:
+			parsed = json.data
+	return {"result": r[0], "code": r[1], "headers": r[2], "body": parsed}
 
 
 func _get_header(headers: PackedStringArray, header_name: String) -> String:
